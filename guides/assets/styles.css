@@ -1,0 +1,139 @@
+/* DrawdownDesk buyer guides. Local CSS only. */
+:root {
+  --navy: #0b1f2a;
+  --navy-2: #123244;
+  --ink: #173042;
+  --muted: #4d6472;
+  --line: #d7e3ea;
+  --paper: #f4f7f8;
+  --card: #ffffff;
+  --teal: #0f8f78;
+  --teal-dark: #0b6e5c;
+  --amber: #c9842a;
+  --max: 1080px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--teal-dark); }
+.wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 3px solid var(--teal);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.brand img { width: 36px; height: 36px; border-radius: 8px; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.nav a { color: #d5e6ee; text-decoration: none; font-size: 0.95rem; }
+.nav a:hover, .nav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+.hero {
+  background: linear-gradient(160deg, #0b1f2a 0%, #12384a 70%, #0f4c4a 100%);
+  color: #f4fbf9;
+  padding: 48px 0 40px;
+}
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; margin: 0 0 14px; }
+.hero p { max-width: 68ch; margin: 0 0 18px; color: #d7e8ee; }
+.kicker {
+  display: inline-block;
+  margin: 0 0 12px;
+  color: #7ee0c8;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.btn {
+  display: inline-block;
+  padding: 11px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.btn-primary { background: #1ec9a4; color: #06241d; }
+.btn-primary:hover { background: #49d8b8; }
+.btn-secondary { background: transparent; color: #fff; border-color: #8fb4c4; }
+.btn-secondary:hover { border-color: #fff; }
+.btn-etsy { background: #f1641e; color: #fff; }
+.btn-gum { background: #ff90e8; color: #1a1020; }
+main { padding: 28px 0 12px; }
+section { margin: 0 0 34px; }
+h2 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 10px; }
+h3 { font-size: 1.12rem; margin: 0 0 8px; }
+.lead { color: var(--muted); max-width: 72ch; }
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 0 rgba(11, 31, 42, 0.03);
+}
+.card img { border-radius: 10px; border: 1px solid var(--line); margin-bottom: 12px; }
+.price { font-weight: 800; color: var(--navy); }
+.note, .disclaimer {
+  background: #fff;
+  border-left: 4px solid var(--teal);
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.disclaimer { border-left-color: var(--amber); background: #fffaf3; }
+ul.clean { padding-left: 1.15rem; }
+ul.clean li { margin: 0 0 6px; }
+figure { margin: 0 0 16px; }
+figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+.shot {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+}
+.shot img { border-radius: 8px; }
+.faq details {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 8px;
+}
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq p { margin: 8px 0 2px; }
+.site-footer {
+  background: var(--navy);
+  color: #d5e6ee;
+  padding: 28px 0 36px;
+  margin-top: 20px;
+}
+.site-footer a { color: #9fe8d6; }
+.site-footer p { margin: 0 0 8px; }
+@media (max-width: 800px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .site-header .wrap { align-items: flex-start; flex-direction: column; }
+}

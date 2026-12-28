@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradingView + Prop-Firm Trading Journal: End-of-Day Workflow Guide | DrawdownDesk</title>
+  <meta name="description" content="A simple end-of-day routine that pairs charting in TradingView with Prop Ledger, a prop-firm trading tracker/journal in Excel, to track drawdown floor room, daily loss limits, consistency rules, and eval fees vs payouts.">
+  <link rel="canonical" href="https://getkowebdesign-main.github.io/demo-sites/guides/tradingview-prop-firm-journaling-workflow/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TradingView + Prop-Firm Trading Journal: End-of-Day Workflow Guide">
+  <meta property="og:description" content="Pair charting with an end-of-day prop-firm trading tracker/journal. Prop Ledger Mini $0, Prop Ledger $15.">
+  <meta property="og:url" content="https://getkowebdesign-main.github.io/demo-sites/guides/tradingview-prop-firm-journaling-workflow/">
+  <meta property="og:image" content="https://getkowebdesign-main.github.io/demo-sites/guides/assets/prop-ledger-v2-accounts.png">
+  <link rel="icon" href="../assets/drawdowndesk-logo.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    /* Draft-only additions for the affiliate disclosure. Base styles come from assets/styles.css */
+    .disclosure-bar { background: #fff4d6; color: #3d2c05; border-bottom: 2px solid #c9842a; }
+    .disclosure-bar .wrap { padding: 10px 0; font-size: 0.95rem; }
+    .disclosure-bar strong { color: #3d2c05; }
+    .aff-slot { background: #fff; border: 1px solid #d7e3ea; border-left: 4px solid #c9842a; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+    .aff-slot p { margin: 0 0 6px; }
+    .aff-slot .aff-note { color: #4d6472; font-size: 0.92rem; margin: 0; }
+    .aff-slot code { background: #f4f7f8; padding: 2px 6px; border-radius: 6px; }
+    table.cmp { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d7e3ea; border-radius: 10px; }
+    table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #d7e3ea; }
+    table.cmp th { background: #eef4f6; }
+    .table-scroll { overflow-x: auto; }
+    ol.steps li { margin: 0 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="disclosure-bar" role="note" aria-label="Affiliate disclosure">
+    <div class="wrap">
+      <strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you buy through one of them, this site may earn a commission, at no extra cost to you. Affiliate links are marked and have a note right beside them. The links to DrawdownDesk products are the seller's own products, not affiliate links.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="https://getkowebdesign-main.github.io/demo-sites/guides/"><img src="../assets/drawdowndesk-logo.png" width="36" height="36" alt="DrawdownDesk logo"> DrawdownDesk</a>
+      <nav class="nav" aria-label="Guides">
+        <a href="https://getkowebdesign-main.github.io/demo-sites/guides/">All guides</a>
+        <a href="https://getkowebdesign-main.github.io/demo-sites/guides/prop-firm-drawdown-tracker/">Prop-firm tracker</a>
+        <a href="https://getkowebdesign-main.github.io/demo-sites/guides/reseller-inventory-profit-tracker/">Reseller</a>
+        <a href="https://getkowebdesign-main.github.io/demo-sites/guides/landlord-rental-property-tracker/">Landlord</a>
+        <a href="https://getkowebdesign-main.github.io/demo-sites/guides/freelancer-invoice-ar-tracker/">Freelancer &amp; invoices</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="kicker">Charting and journaling workflow</p>
+      <h1>TradingView + a Prop-Firm Trading Journal: An End-of-Day Workflow</h1>
+      <p>Charts are where the session happens. The account rules are checked afterwards: how much room is left before the drawdown floor, whether a daily loss limit was hit, how the best day compares with a consistency rule, and what the evaluations have cost. This guide lays out a simple split between a charting platform such as TradingView and an end-of-day prop-firm trading tracker/journal.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://kowebdesign.gumroad.com/l/uxenkc">Get Prop Ledger Mini free · $0</a>
+        <a class="btn btn-gum" href="https://kowebdesign.gumroad.com/l/nactuo">Prop Ledger on Gumroad · $15</a>
+        <a class="btn btn-etsy" href="https://www.etsy.com/listing/4646665668">Prop Ledger on Etsy · $15</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section>
+      <h2>Two jobs, two places</h2>
+      <p class="lead">Keeping chart review and rule tracking separate makes the end-of-day check shorter: the chart answers "what happened", and the prop-firm trading tracker/journal answers "where does each account stand against its rules".</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>During the session: charting</h3>
+          <p>TradingView is a web charting platform with charts, watchlists, alerts and an economic calendar. Use it to watch price, mark levels and review the session. Its own pricing and plan details are on TradingView's site.</p>
+          <div class="aff-slot">
+            <p><strong>TradingView:</strong> <a href="https://www.tradingview.com/?aff_id=1178726" rel="sponsored nofollow noopener noreferrer" target="_blank">Visit TradingView</a></p>
+            <p class="aff-note">Affiliate link: this page may earn a commission if you buy through it, at no extra cost to you.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>After the session: records</h3>
+          <p>Prop Ledger is a prop-firm trading tracker/journal for Excel. One row per account per trading day records the result, and the file works out the drawdown floor, room to the floor and a status for each account.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>The end-of-day routine</h2>
+      <ol class="steps">
+        <li><strong>Review the session on the chart.</strong> Look back over the trades taken and note setups or mistakes while they are fresh.</li>
+        <li><strong>Write down the day's numbers per account.</strong> Net day P&amp;L after fees, and optionally the lowest balance reached that day. For intraday-trailing accounts, also note the highest balance reached that day.</li>
+        <li><strong>Log one row per account in the Daily Log.</strong> Prop Ledger uses the date, account ID and net day P&amp;L, plus the optional lowest and highest balance columns.</li>
+        <li><strong>Check the Accounts tab.</strong> It shows the floor for the next session, room to the floor, best day, the effective profit target after any consistency rule, and a status.</li>
+        <li><strong>Log costs as they happen.</strong> Evaluation fees, resets, rebills, activation fees, payouts and refunds go in Costs &amp; Payouts.</li>
+        <li><strong>Confirm against the firm.</strong> Compare the status with the firm's own dashboard, which is the final word on the rules.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What the prop-firm trading tracker/journal shows</h2>
+      <div class="grid grid-2">
+        <figure class="shot">
+          <img src="../assets/prop-ledger-v2-accounts.png" width="2400" height="1800" alt="Prop Ledger Accounts tab with balance, floor next session, room to floor and status for sample accounts">
+          <figcaption>Accounts tab: floor, room to floor and status. Fictional sample data.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/prop-ledger-v2-daily-log.png" width="2400" height="1800" alt="Prop Ledger Daily Log with lowest balance, end balance, floor and room at lowest">
+          <figcaption>Daily Log with optional lowest and highest balance columns. Fictional sample data.</figcaption>
+        </figure>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Drawdown floor room</h3>
+          <p>Drawdown can be static, trailing end-of-day with an optional lock level, or trailing intraday. The optional lowest balance helps catch an intraday touch of the floor, not just the close.</p>
+        </div>
+        <div class="card">
+          <h3>Daily loss limits</h3>
+          <p>Presets carry each plan's daily loss limit where the firm lists one. Some firms treat it as a soft pause rather than a breach, and some offer it only as an add-on.</p>
+        </div>
+        <div class="card">
+          <h3>Consistency rules</h3>
+          <p>Where a plan has a consistency rule, the effective profit target adjusts for the best day, so progress toward the target reflects that rule.</p>
+        </div>
+      </div>
+      <p>Status flags include BREACHED, DANGER, TARGET MET, ACTIVE and IN PROGRESS. The DANGER threshold is editable in Settings (default: flag when room to the floor is 25% of max loss or less).</p>
+    </section>
+
+    <section>
+      <h2>Evaluation fees vs payouts</h2>
+      <p>Several evaluations at once can mean several fees, resets and rebills. The Costs &amp; Payouts log records each one, and the Summary tab totals spent, paid out and net per firm and per month, for your own records.</p>
+      <figure class="shot">
+        <img src="../assets/prop-ledger-v2-costs.png" width="2400" height="1800" alt="Prop Ledger Costs and Payouts log with eval fees, resets and rebills">
+        <figcaption>Costs &amp; Payouts log. The payout amount is left blank in this image.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Start free with Prop Ledger Mini</h2>
+      <p>Prop Ledger Mini is a free one-account prop-firm trading tracker/journal. It covers drawdown room, status, and fees vs payouts for one account. Rules can fill in from a Topstep preset, or you can pick Custom and type another firm's rules.</p>
+      <div class="grid grid-2">
+        <figure class="shot">
+          <img src="../assets/prop-mini-account.png" width="1920" height="1080" alt="Prop Ledger Mini My Account tab with rules in use, room to floor and TARGET MET status, fictional sample data">
+          <figcaption>Prop Ledger Mini: one account, rules in use, and where it stands. Fictional sample data.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/prop-mini-fees.png" width="1920" height="1080" alt="Prop Ledger Mini fees vs payouts table with eval fee and monthly rebill entries, fictional sample data">
+          <figcaption>Fees vs payouts for one account. The payout amount is blank in this image.</figcaption>
+        </figure>
+      </div>
+      <ul class="clean">
+        <li>Tabs: Start Here, My Account, Presets, and Want the full version.</li>
+        <li>My Account: rules, where the account stands, daily results up to 60 days, and fees vs payouts up to 30 entries.</li>
+        <li>A sample copy with fictional data, plus a blank copy.</li>
+      </ul>
+      <p class="note">Compatibility: Excel 2019+ / Microsoft 365 (.xlsx). No macros.</p>
+      <p><a class="btn btn-primary" href="https://kowebdesign.gumroad.com/l/uxenkc">Download Prop Ledger Mini · $0</a></p>
+    </section>
+
+    <section>
+      <h2>Prop Ledger for more than one account</h2>
+      <p>Prop Ledger is a prop-firm trading tracker/journal for up to 50 accounts. It has 25 rule presets plus Custom rows, a Daily Log (1,000 rows) and a Costs &amp; Payouts log (1,000 rows). Presets cover Topstep, MyFundedFutures, Apex Trader Funding and Lucid Trading plans, each with a source link and a checked-on date. New-firm presets are evaluation-stage rules; for funded-stage rules, use a Custom row.</p>
+      <ul class="clean">
+        <li>One download (ZIP): sample file, blank file and a README. No macros, no add-ins.</li>
+        <li>Tabs: Start Here, Summary, Settings, Presets, Accounts, Daily Log, and Costs &amp; Payouts.</li>
+      </ul>
+      <p class="note">Compatibility: Excel 2019+ / Microsoft 365 (.xlsx). No macros.</p>
+      <div class="cta-row">
+        <a class="btn btn-gum" href="https://kowebdesign.gumroad.com/l/nactuo">Buy Prop Ledger on Gumroad · $15</a>
+        <a class="btn btn-etsy" href="https://www.etsy.com/listing/4646665668">Buy Prop Ledger on Etsy · $15</a>
+      </div>
+      <div class="aff-slot">
+        <p><strong>Charting platform:</strong> TradingView <a href="https://www.tradingview.com/?aff_id=1178726" rel="sponsored nofollow noopener noreferrer" target="_blank">Visit TradingView</a></p>
+        <p class="aff-note">Affiliate link: this page may earn a commission if you buy through it, at no extra cost to you.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Optional: Vest Markets prop accounts (perpetuals, not CME futures)</h2>
+      <p>Vest Markets runs a funded-account program called Vest Capital. It trades <strong>perpetual contracts, not CME futures</strong>, so it is a different market from the futures prop firms whose rule presets are in Prop Ledger. Check Vest Markets' own site for the markets, account types and rules it currently offers.</p>
+      <div class="aff-slot">
+        <p><strong>Vest Markets:</strong> <a href="https://next.vestmarkets.com/r/12KO" rel="sponsored nofollow noopener noreferrer" target="_blank">https://next.vestmarkets.com/r/12KO</a> &nbsp;|&nbsp; Referral code: <code>12KO</code></p>
+        <p class="aff-note">Affiliate link/code: this page may earn a commission if you buy through it, at no extra cost to you.</p>
+        <p class="aff-note">Not financial or trading advice; no trade signals; no profit or pass guarantees. Prop-firm evaluations carry the risk of losing evaluation or challenge fees.</p>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Questions</h2>
+      <details open>
+        <summary>Does Prop Ledger connect to TradingView or a prop firm?</summary>
+        <p>No. Prop Ledger is a standalone Excel file. The day's numbers are typed in after the session.</p>
+      </details>
+      <details>
+        <summary>Which Excel versions are supported?</summary>
+        <p>Prop Ledger and Prop Ledger Mini are built for Excel 2019+ / Microsoft 365. No macros.</p>
+      </details>
+      <details>
+        <summary>Is Prop Ledger Mini free?</summary>
+        <p>Yes. Prop Ledger Mini is $0 on Gumroad and tracks one prop account. Prop Ledger is $15 and tracks up to 50 accounts.</p>
+      </details>
+      <details>
+        <summary>Is this trading advice?</summary>
+        <p>No. This is a record-keeping and workflow guide only. It is not financial, trading or tax advice, and it gives no trade signals.</p>
+      </details>
+    </section>
+
+    <section>
+      <p class="disclaimer">Record-keeping and workflow guide only. Not financial, trading or tax advice. No trade signals. Not affiliated with TradingView, Vest Markets, Topstep, MyFundedFutures, Apex Trader Funding, Lucid Trading or any prop firm. Verify current firm rules before trading. Screenshots use fictional sample data.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="https://getkowebdesign-main.github.io/demo-sites/guides/">All DrawdownDesk buyer guides</a></p>
+      <p><a href="https://kowebdesign.gumroad.com">Gumroad store</a> · <a href="https://www.etsy.com/shop/DrawdownDeskShop">Etsy shop</a></p>
+    </div>
+  </footer>
+</body>
+</html>
